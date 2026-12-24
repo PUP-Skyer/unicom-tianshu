@@ -2,6 +2,26 @@
 
 Unicom 天枢包含前端工作台、Node.js HTTP API 和本地持久化数据层，覆盖仪表盘、政企工单、消息、资源排期、数字员工工区、企业知识库、运营分析与 AI 对话入口。
 
+## 功能截图
+
+| 工作台 · 服务运营总览 | 数字员工工区 · 六大业务工区协同 |
+| --- | --- |
+| ![工作台总览](docs/screenshots/01-workbench.png) | ![数字员工工区](docs/screenshots/02-agent-hq.png) |
+
+| 资源与排期 · 网络资源与人员排班 | HR 知识助手 · 命中回答并附原文引用 |
+| --- | --- |
+| ![资源与排期](docs/screenshots/03-resources.png) | ![HR 知识助手命中回答](docs/screenshots/04-hr-assistant-answer.png) |
+
+| HR 知识助手 · 未命中答案转 HR 核实 | HR 管理端 · 问答质检与知识治理 |
+| --- | --- |
+| ![HR 知识助手未命中](docs/screenshots/05-hr-unanswered-consultation.png) | ![HR 管理端问答质检](docs/screenshots/06-hr-admin-quality.png) |
+
+| 天枢数据 · 政企服务运营分析总览 | 天枢数据 · 人力资源可视化 |
+| --- | --- |
+| ![天枢数据总览](docs/screenshots/07-analytics-overview.png) | ![天枢数据人力资源](docs/screenshots/08-analytics-hr.png) |
+
+> 数字员工工区的实时动态中，「小知 · HR 知识助手」承接需求 8 的 HR 制度问答，并与工单调度、网络运维、交付统筹、客户服务、经营管理等数字员工在同一工区协同展示。
+
 ## 启动
 
 需要 Node.js 18 或更新版本，无需安装第三方依赖。可直接使用 Node 启动：
