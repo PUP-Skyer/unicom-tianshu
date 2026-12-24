@@ -228,7 +228,7 @@
     return payload;
   }
 
-  const routeNames = { dashboard: '仪表盘', orders: '工单中心', order: '工单详情', resources: '资源与排期', messages: '消息中心', twin: '数字员工工区', knowledge: '企业知识库', analytics: '数据分析', chat: '新对话' };
+  const routeNames = { dashboard: '仪表盘', orders: '工单中心', order: '工单详情', resources: '资源与排期', messages: '消息中心', twin: '数字员工工区', knowledge: '企业知识库', analytics: '数据分析', marketing: '营销雷达', chat: '新对话' };
   const statusClass = (status) => ({ 待补充: 'amber', 待确认: 'amber', 待交付: 'blue', 处理中: 'blue', 待排期: '', 已完成: 'green', 已关闭: '' }[status] || '');
   const tag = (text, tone = '') => `<span class="tag ${tone}">${escapeHtml(text)}</span>`;
   const actionButton = (label, action, kind = 'secondary-button', extra = '') => `<button class="${kind}" data-action="${action}" ${extra}>${label}</button>`;
@@ -1351,11 +1351,16 @@
     return `<section class="analytics-dashboard"><div class="analytics-topnav"><div class="analytics-brand"><span>▦</span><b>天枢数据</b></div><nav>${['总览','人力资源'].map((tab)=>`<button class="${analyticsTab===tab?'active':''}" data-analytics-tab="${tab}">${tab}</button>`).join('')}</nav><div class="analytics-tools"><button class="analytics-icon" title="搜索工单" data-action="analytics-search">⌕</button><button class="analytics-icon" title="通知" data-route="messages">♧</button><span class="analytics-user">林</span></div></div><div class="analytics-title-row"><div><div class="analytics-kicker">SERVICE INTELLIGENCE · WORKSPACE DATA</div><h1>${titleByTab[analyticsTab]||titleByTab['总览']}</h1><p>${analyticsTab==='人力资源'?'统计来自天枢平台人员与岗位资源档案；进入页面或点击刷新时同步平台数据。':'统计来自当前工作区工单、SLA 记录和施工排期；每项指标按可用字段计算。'}</p></div><div class="analytics-controls"><button class="analytics-ai" data-action="assistant" title="询问天枢">✦</button>${analyticsTab==='人力资源'?`<button class="analytics-control" data-action="analytics-hr-refresh">${analyticsHrSyncing?'同步中…':'↻　刷新平台数据'}</button>`:`<button class="analytics-control" data-action="analytics-range">▦　${analyticsRange}⌄</button><button class="analytics-control" data-action="analytics-filter">＋ 筛选条件</button>`}</div></div><section class="analytics-kpis">${kpiHtml}</section>${analyticsTab!=='人力资源'&&filterTags?`<div class="analytics-filter-tags"><span>当前筛选</span>${filterTags}<button class="text-button" data-action="analytics-filter-clear">清除</button></div>`:''}${content}<div class="analytics-footnote"><span>${analyticsTab==='人力资源'?`平台人员与岗位资源数据 · ${analyticsHrSource||'等待同步'}`:'本地工作区数据 · 非外部实时报表'}</span><span>${analyticsTab==='人力资源'?`数据更新于 ${analyticsHrSyncedAt||new Date().toLocaleString('zh-CN',{hour12:false})}　·　口径：平台全量人员档案`:`数据更新于 ${new Date().toLocaleString('zh-CN',{hour12:false})}　·　口径：${analyticsRange}　·　缺少创建时间：${undatedCount} 条`}</span></div></section>`;
   }
 
+  function renderMarketingRadar() {
+    return '<div class="marketing-radar-embed"><iframe title="营销雷达行业竞争智能监测台" src="http://127.0.0.1:53178/" loading="lazy" referrerpolicy="no-referrer"></iframe></div>';
+  }
+
   function render() {
     updateNav(); renderConversationList();
     window.Tianshu3D?.unmount();
     const view = $('#view');
-    const renderers = { dashboard: renderDashboard, orders: renderOrders, order: renderOrderDetail, resources: renderResources, messages: renderMessages, twin: renderTwin, knowledge: renderKnowledge, analytics: renderAnalytics, chat: renderChat };
+    const renderers = { dashboard: renderDashboard, orders: renderOrders, order: renderOrderDetail, resources: renderResources, messages: renderMessages, twin: renderTwin, knowledge: renderKnowledge, analytics: renderAnalytics, marketing: renderMarketingRadar, chat: renderChat };
+    view.classList.toggle('marketing-embedded-view', route === 'marketing');
     view.innerHTML = (renderers[route] || renderDashboard)();
     if(route==='dashboard'){
       const visualGrid=view.querySelector('.dashboard-visual-grid');
