@@ -1,0 +1,14 @@
+output/
+node_modules/
+watchdata/
+logs/
+*.log
+*.exe
+*.zip
+*.tmp
+*.env*
+*cookie*
+*secret*
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,12 @@
+{
+  "name": "unicom-tianshu",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Unicom 天枢 full-stack service operations prototype",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

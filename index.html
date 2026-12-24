@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <title>Unicom 天枢</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside id="sidebar" class="rail" aria-label="主导航">
+        <div class="sidebar-head">
+          <button class="brand-mark" data-action="toggle-sidebar" aria-label="展开或收起导航" data-tooltip="展开导航">
+            <span class="brand-glyph">天</span><span class="brand-title"><b>Unicom 天枢</b><small>服务运营工作台</small></span>
+          </button>
+          <button class="sidebar-collapse" data-action="toggle-sidebar" aria-label="收起导航" title="收起导航"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="m18 7-9 9 9 9"/><path class="glyph-highlight" d="m19 6-9 9 9 9"/></svg></button>
+        </div>
+        <button class="rail-new" data-action="new-chat" aria-label="新对话" data-tooltip="新对话"><span class="rail-icon icon-add"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="M16 7v18M7 16h18"/><path class="glyph-highlight" d="M16 6v18M7 15h18"/></svg></span><span class="rail-label">新对话</span><kbd>Ctrl K</kbd></button>
+        <div class="rail-divider"></div>
+        <div class="sidebar-section-label">工作台</div>
+        <nav class="rail-nav" aria-label="工作台模块">
+          <button class="rail-link nav-dashboard active" data-route="dashboard" aria-label="仪表盘" data-tooltip="仪表盘"><span class="rail-icon"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="m4.5 14.2 11.5-9 11.5 9v12H4.5z"/><path class="glyph-face" d="m4.5 13.5 11.5-9 11.5 9v12H4.5z"/><path class="glyph-highlight" d="m7 13 9-7 9 7M12.5 25v-7.5h7V25"/></svg></span><span class="rail-label">仪表盘</span></button>
+          <button class="rail-link nav-orders" data-route="orders" aria-label="工单中心" data-tooltip="工单中心"><span class="rail-icon"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="M8 6h16v21H8z"/><path class="glyph-face" d="M8 5h16v21H8z"/><path class="glyph-highlight" d="M12 11h9M12 16h9M12 21h6M11 5V3m10 2V3"/><path class="glyph-accent" d="m5 13 1.5 1.5L9 12"/></svg></span><span class="rail-label">工单中心</span><em id="nav-orders-count">4</em></button>
+          <button class="rail-link nav-resources" data-route="resources" aria-label="资源与排期" data-tooltip="资源与排期"><span class="rail-icon"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="M5 8h22v19H5z"/><path class="glyph-face" d="M5 7h22v19H5z"/><path class="glyph-highlight" d="M5 12h22M11 4v6m10-6v6M10 16h3m5 0h3m-11 5h3m5 0h3"/><path class="glyph-accent" d="M10 15h3v3h-3zm8 5h3v3h-3z"/></svg></span><span class="rail-label">资源与排期</span></button>
+          <button class="rail-link nav-messages" data-route="messages" aria-label="消息中心" data-tooltip="消息中心"><span class="rail-icon"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="M5 7h22v15H15l-6 5v-5H5z"/><path class="glyph-face" d="M5 6h22v15H15l-6 5v-5H5z"/><path class="glyph-highlight" d="M8 10h16M8 14h12"/><circle class="glyph-accent-fill" cx="10" cy="18" r="1.2"/><circle class="glyph-accent-fill" cx="16" cy="18" r="1.2"/><circle class="glyph-accent-fill" cx="22" cy="18" r="1.2"/></svg></span><span class="rail-label">消息中心</span><i class="rail-badge unread-count">3</i></button>
+          <button class="rail-link nav-twin" data-route="twin" aria-label="数字员工工区" data-tooltip="数字员工工区"><span class="rail-icon"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="m16 4 3.2 8.5L28 16l-8.8 3.2L16 28l-3.2-8.8L4 16l8.8-3.5z"/><path class="glyph-face" d="m16 3 3.2 8.5L28 15l-8.8 3.2L16 27l-3.2-8.8L4 15l8.8-3.5z"/><path class="glyph-highlight" d="m16 7 2.2 6 6 2-6 2.3-2.2 6-2.3-6-6-2.3 6-2z"/><circle class="glyph-accent-fill" cx="24.5" cy="7.5" r="1.5"/></svg></span><span class="rail-label">数字员工工区</span></button>
+          <button class="rail-link nav-knowledge" data-route="knowledge" aria-label="企业知识库" data-tooltip="企业知识库"><span class="rail-icon"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><circle class="glyph-face" cx="7" cy="16" r="3"/><circle class="glyph-face" cx="24" cy="7" r="3"/><circle class="glyph-face" cx="24" cy="25" r="3"/><path class="glyph-shadow" d="m10 14 11-5M10 18l11 5"/><path class="glyph-highlight" d="m10 13 11-5m-11 11 11 5"/><circle class="glyph-accent-fill" cx="16" cy="16" r="2"/></svg></span><span class="rail-label">企业知识库</span></button>
+          <button class="rail-link nav-analytics" data-route="analytics" aria-label="数据分析" data-tooltip="数据分析"><span class="rail-icon"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="M5 26h23M7 24V17h5v7m4 0V10h5v14m4 0V5h5v19"/><path class="glyph-face" d="M5 25h23M7 23V16h5v7m4 0V9h5v14m4 0V4h5v19"/><path class="glyph-highlight" d="M7 16h5m4-7h5m4-5h5"/><path class="glyph-accent" d="m7 14 6-3 5-4 5 1 5-5"/></svg></span><span class="rail-label">数据分析</span></button>
+        </nav>
+        <section class="conversation-section">
+          <div class="section-row"><div class="sidebar-section-label">最近对话</div><button class="icon-button tiny sidebar-search" data-action="search-chats" title="搜索对话" aria-label="搜索对话"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7"/></svg></button></div>
+          <div class="chat-search-wrap hidden" id="chat-search-wrap"><input id="chat-search" placeholder="搜索对话" /><button data-action="close-chat-search">×</button></div>
+          <div id="conversation-list" class="conversation-list"></div>
+        </section>
+        <footer class="sidebar-foot">
+          <div class="workspace-chip"><span class="status-dot"></span><div><b>联通政企服务部</b><small>演示工作区</small></div><span class="chevron">⌄</span></div>
+          <button class="rail-link nav-settings" data-action="settings" aria-label="设置" data-tooltip="设置"><span class="rail-icon"><svg class="nav-glyph" viewBox="0 0 32 32" aria-hidden="true"><path class="glyph-shadow" d="M13 4h6l1 3 3 1 3-1 3 5-2 2v4l2 2-3 5-3-1-3 1-1 3h-6l-1-3-3-1-3 1-3-5 2-2v-4l-2-2 3-5 3 1 3-1z"/><path class="glyph-face" d="M13 3h6l1 3 3 1 3-1 3 5-2 2v4l2 2-3 5-3-1-3 1-1 3h-6l-1-3-3-1-3 1-3-5 2-2v-4l-2-2 3-5 3 1 3-1z"/><circle class="glyph-highlight" cx="16" cy="15" r="4"/><circle class="glyph-accent-fill" cx="16" cy="15" r="1.5"/></svg></span><span class="rail-label">设置</span></button>
+          <button class="rail-link profile-link" data-action="profile-menu" aria-label="个人主页" data-tooltip="个人主页"><span class="rail-icon profile-avatar">林</span><span class="rail-label profile-copy"><b>林知夏</b><small>客户经理</small></span><span class="role-pill">演示</span></button>
+        </footer>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-context"><button class="icon-button mobile-menu" data-action="toggle-sidebar" aria-label="导航">☰</button><div class="crumb" id="breadcrumb">工作台 <span>/</span> 仪表盘</div></div>
+          <div class="topbar-actions">
+            <label class="global-search"><span>⌕</span><input id="global-search" placeholder="搜索工单、客户或地址" /><kbd>⌘ K</kbd></label>
+            <button class="primary-button compact" data-action="new-order"><span>＋</span>新建工单</button>
+            <button class="icon-button notification-button" data-route="messages" aria-label="消息通知">♧<i class="notification-dot"></i></button>
+            <button class="user-chip" data-action="profile-menu"><span class="avatar mini">林</span><span><b>林知夏</b><small>客户经理</small></span><span>⌄</span></button>
+          </div>
+        </header>
+        <main id="view" class="view" tabindex="-1"></main>
+      </div>
+      <button id="assistant-orb" class="assistant-orb" data-action="assistant" aria-label="打开天枢 AI 助手"><span>✦</span><i></i></button>
+      <aside id="agent-chat-window" class="agent-chat-window hidden" aria-label="子 Agent 对话窗口"></aside>
+      <div id="profile-popover" class="profile-popover hidden"></div>
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+      <div id="modal-root"></div>
+      <input id="directory-picker" class="visually-hidden" type="file" webkitdirectory multiple />
+      <input id="knowledge-file-picker" class="visually-hidden" type="file" accept=".md,.markdown,text/markdown,text/plain" webkitdirectory multiple />
+      <input id="hr-knowledge-file-picker" class="visually-hidden" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple />
+    </div>
+    <script src="./twin3d.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

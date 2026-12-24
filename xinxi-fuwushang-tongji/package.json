@@ -1,0 +1,6 @@
+{
+  "name": "xinxi-fuwushang-tongji",
+  "private": true,
+  "scripts": {"forum": "node scripts/forum.cjs"},
+  "optionalDependencies": {"rsshub": "1.0.0", "feedmcp": "0.1.2"}
+}
